@@ -19,18 +19,18 @@
 
 <style>
 :root{
-  --y-red:#ff0033;
-  --y-red-dark:#c8002a;
-  --y-bg:#f7f7f7;
-  --y-card:#ffffff;
-  --y-text:#1a1a1a;
-  --y-sub:#666;
-  --y-line:#e5e5e5;
-  --y-blue:#0066cc;
-  --y-warn:#ff9500;
-  --y-end:#888;
-  --shadow-sm:0 1px 3px rgba(0,0,0,.08);
-  --shadow-md:0 2px 8px rgba(0,0,0,.10);
+  --y-red:#ffb11b;      /* メインのはちみつ色 */
+  --y-red-dark:#e69b00; /* 濃いめのはちみつ色 */
+  --y-bg:#fcfaf2;       /* 背景：目に優しいクリーム系 */
+  --y-card:#ffffff;     /* カード：白 */
+  --y-text:#443300;     /* 文字：はちみつ色に合う濃い茶色 */
+  --y-sub:#776644;      /* 補足文字：薄い茶色 */
+  --y-line:#efeae0;     /* 区切り線 */
+  --y-blue:#0066cc;     /* リンク等：青（そのまま） */
+  --y-warn:#ff9500;     /* 警告：オレンジ */
+  --y-end:#887755;      /* 終了：くすんだ茶色 */
+  --shadow-sm:0 1px 3px rgba(68,51,0,.08);
+  --shadow-md:0 2px 8px rgba(68,51,0,.10);
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{min-height:100vh}
@@ -61,10 +61,10 @@ body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo
 .bigCard{background:var(--y-card);border-radius:14px;padding:18px 18px 16px;margin-bottom:10px;box-shadow:var(--shadow-md);border-left:5px solid var(--y-red);position:relative;overflow:hidden}
 .bigCard.next{background:linear-gradient(180deg,#fff5f7 0%,#ffffff 100%)}
 .bigCard .order{display:inline-block;background:var(--y-red);color:#fff;font-size:11px;font-weight:800;padding:3px 10px;border-radius:12px;letter-spacing:.05em}
-.bigCard.idx2 .order{background:#ff7a85}
-.bigCard.idx3 .order{background:#ffb3ba}
-.bigCard.idx2{border-left-color:#ff7a85}
-.bigCard.idx3{border-left-color:#ffb3ba}
+.bigCard.idx2 .order{background:#ffd685}
+.bigCard.idx3 .order{background:#ffe5b3}
+.bigCard.idx2{border-left-color:#ffd685}
+.bigCard.idx3{border-left-color:#ffe5b3}
 .bigCard .timeRow{display:flex;align-items:baseline;justify-content:space-between;margin-top:6px;flex-wrap:wrap;gap:8px}
 .bigCard .timeNum{font-size:54px;font-weight:900;color:var(--y-text);font-feature-settings:"tnum";letter-spacing:-.02em;line-height:1}
 .bigCard .timeNum .colon{opacity:.65}
@@ -101,8 +101,8 @@ body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo
 .fullTable td{font-size:14px;line-height:1.7;letter-spacing:.02em}
 .fullTable .mm{display:inline-block;padding:2px 6px;margin:0 3px 2px 0;border-radius:5px;font-weight:700}
 .fullTable .mm.now{background:var(--y-red);color:#fff}
-.fullTable .mm.next1{background:#ffe5ea;color:var(--y-red);font-weight:800}
-.fullTable .mm.next2{background:#fff0f3;color:#c8002a}
+.fullTable .mm.next1{background:#fff4d6;color:#e69b00;font-weight:800}
+.fullTable .mm.next2{background:#fff9eb;color:#ffb11b}
 .fullTable .mm.past{color:#bbb;text-decoration:line-through}
 .fullTable .empty{color:#ccc;font-size:12px}
 
@@ -670,7 +670,7 @@ function runTests(){
    ============================================================ */
 setupEvents();
 render();
-setInterval(render, 10000); // 10秒ごとに再描画
+setInterval(render, 1000); // 10秒ごとに再描画
 runTests();
 </script>
 </body>
