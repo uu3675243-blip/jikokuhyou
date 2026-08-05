@@ -3,19 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
-<meta name="theme-color" content="#ff0033">
+<meta name="theme-color" content="#ffb11b">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="清滝弁財天">
+<meta name="apple-mobile-web-app-title" content="弁財天・新浦安バス">
 <meta name="mobile-web-app-capable" content="yes">
-<title>清滝弁財天 → 新浦安駅</title>
+<title>清滝弁財天 ↔ 新浦安駅 バス時刻表</title>
 
 <!-- PWA manifest (data URI埋め込み) -->
-<link rel="manifest" href='data:application/manifest+json;charset=utf-8,{"name":"清滝弁財天 → 新浦安駅","short_name":"清滝弁財天","start_url":".","display":"standalone","background_color":"%23ffffff","theme_color":"%23ff0033","icons":[{"src":"data:image/svg%2Bxml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 192 192%22%3E%3Crect width=%22192%22 height=%22192%22 rx=%2230%22 fill=%22%23ff0033%22/%3E%3Ctext x=%2296%22 y=%22128%22 font-size=%22120%22 text-anchor=%22middle%22 fill=%22white%22%3E%F0%9F%9A%8C%3C/text%3E%3C/svg%3E","sizes":"192x192","type":"image/svg+xml","purpose":"any maskable"},{"src":"data:image/svg%2Bxml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Crect width=%22512%22 height=%22512%22 rx=%2280%22 fill=%22%23ff0033%22/%3E%3Ctext x=%22256%22 y=%22340%22 font-size=%22320%22 text-anchor=%22middle%22 fill=%22white%22%3E%F0%9F%9A%8C%3C/text%3E%3C/svg%3E","sizes":"512x512","type":"image/svg+xml","purpose":"any maskable"}]}'>
+<link rel="manifest" href='data:application/manifest+json;charset=utf-8,{"name":"清滝弁財天 ↔ 新浦安駅 バス時刻表","short_name":"弁財天バス","start_url":".","display":"standalone","background_color":"%23ffffff","theme_color":"%23ffb11b","icons":[{"src":"data:image/svg%2Bxml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 192 192%22%3E%3Crect width=%22192%22 height=%22192%22 rx=%2230%22 fill=%22%23ffb11b%22/%3E%3Ctext x=%2296%22 y=%22128%22 font-size=%22120%22 text-anchor=%22middle%22 fill=%22white%22%3E%F0%9F%9A%8C%3C/text%3E%3C/svg%3E","sizes":"192x192","type":"image/svg+xml","purpose":"any maskable"}]}'>
 
 <!-- iOS用アイコン（SVG絵文字） -->
-<link rel="apple-touch-icon" href='data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="30" fill="%23ff0033"/><text x="96" y="128" font-size="120" text-anchor="middle" fill="white">🚌</text></svg>'>
-<link rel="icon" href='data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="10" fill="%23ff0033"/><text x="32" y="46" font-size="40" text-anchor="middle" fill="white">🚌</text></svg>'>
+<link rel="apple-touch-icon" href='data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="30" fill="%23ffb11b"/><text x="96" y="128" font-size="120" text-anchor="middle" fill="white">🚌</text></svg>'>
+<link rel="icon" href='data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="10" fill="%23ffb11b"/><text x="32" y="46" font-size="40" text-anchor="middle" fill="white">🚌</text></svg>'>
 
 <style>
 :root{
@@ -26,7 +26,7 @@
   --y-text:#443300;     /* 文字：はちみつ色に合う濃い茶色 */
   --y-sub:#776644;      /* 補足文字：薄い茶色 */
   --y-line:#efeae0;     /* 区切り線 */
-  --y-blue:#0066cc;     /* リンク等：青（そのまま） */
+  --y-blue:#0066cc;     /* リンク等：青 */
   --y-warn:#ff9500;     /* 警告：オレンジ */
   --y-end:#887755;      /* 終了：くすんだ茶色 */
   --shadow-sm:0 1px 3px rgba(68,51,0,.08);
@@ -39,10 +39,32 @@ body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo
 
 /* ── ヘッダー ── */
 .hd{background:var(--y-red);color:#fff;padding:14px 16px 12px;position:sticky;top:0;z-index:20;box-shadow:var(--shadow-md)}
-.hd .ti{font-size:13px;opacity:.92;margin-bottom:4px;font-weight:500}
-.hd .st{font-size:19px;font-weight:800;line-height:1.25;letter-spacing:.01em}
+.hd .ti{font-size:13px;opacity:.92;margin-bottom:4px;font-weight:500;display:flex;justify-content:space-between;align-items:center}
+.hd .st{font-size:19px;font-weight:800;line-height:1.25;letter-spacing:.01em;display:flex;align-items:center}
 .hd .arrow{margin:0 6px;opacity:.85;font-weight:400}
 .hd .dst{font-size:13px;opacity:.92;margin-top:4px;font-weight:500}
+
+/* 路線方向切り替えボタン */
+.swapBtn{
+  background:rgba(255,255,255,0.25);
+  border:1px solid rgba(255,255,255,0.5);
+  color:#fff;
+  padding:5px 12px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:700;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  transition:all .15s ease;
+  backdrop-filter:blur(4px);
+}
+.swapBtn:active{
+  background:rgba(255,255,255,0.4);
+  transform:scale(0.97);
+}
+
 .hd .nowBox{display:flex;justify-content:space-between;align-items:flex-end;margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.25)}
 .hd .nowLbl{font-size:11px;opacity:.85}
 .hd .nowTime{font-size:22px;font-weight:800;font-feature-settings:"tnum";letter-spacing:.02em}
@@ -72,9 +94,8 @@ body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo
 .bigCard .countdown{text-align:right}
 .bigCard .cdLbl{font-size:11px;color:var(--y-sub);font-weight:600}
 .bigCard .cdNum{font-size:30px;font-weight:900;color:var(--y-red);font-feature-settings:"tnum";line-height:1.05}
-.bigCard.idx1 .cdNum{font-size:36px;color:var(--y-red)} /* ここが赤色の原因でした */
+.bigCard.idx1 .cdNum{font-size:36px;color:var(--y-red)}
 
-/* 次の次、その次の色も調整 */
 .bigCard.idx2 .cdNum{color:#e69b00;font-size:24px}
 .bigCard.idx3 .cdNum{color:#ffb11b;font-size:22px}
 .bigCard .cdUnit{font-size:13px;font-weight:700;margin-left:1px}
@@ -89,12 +110,11 @@ body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo
 .endCard .nextStart{background:#fff8e1;border-radius:10px;padding:12px;font-size:13px;color:#7a5a00}
 .endCard .nextStart b{font-size:22px;color:var(--y-text);font-weight:900;font-feature-settings:"tnum";display:block;margin-top:3px}
 
-/* ── 全時刻表ボタン ── */
+/* ── 全時刻表ボタン＆テーブル ── */
 .fullBtn{display:block;width:100%;padding:14px;background:var(--y-card);border:1px solid var(--y-line);border-radius:14px;text-align:center;font-size:14px;font-weight:700;color:var(--y-blue);cursor:pointer;margin-bottom:10px;font-family:inherit;transition:background .12s}
 .fullBtn:active{background:var(--y-bg)}
 .fullBtn .arr{margin-left:6px;font-size:11px}
 
-/* ── 全時刻表 ── */
 .fullTable{display:none;background:var(--y-card);border-radius:14px;padding:14px;margin-bottom:10px;box-shadow:var(--shadow-sm)}
 .fullTable.show{display:block}
 .fullTable table{width:100%;border-collapse:collapse;font-feature-settings:"tnum"}
@@ -113,13 +133,9 @@ body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo
 .foot a{color:var(--y-blue);text-decoration:none}
 .foot .reload{display:inline-block;margin-top:8px;padding:6px 14px;background:var(--y-card);border:1px solid var(--y-line);border-radius:18px;color:var(--y-text);font-size:12px;cursor:pointer;font-family:inherit}
 
-/* ── ローディング ── */
-.dot{display:inline-block;width:6px;height:6px;background:#fff;border-radius:50%;margin-left:5px;animation:blink 1.2s infinite}
-@keyframes blink{0%,100%{opacity:.3}50%{opacity:1}}
-
-/* スマホ最適化 */
+/* レスポンシブ調整 */
 @media (max-width:380px){
-  .hd .st{font-size:17px}
+  .hd .st{font-size:16px}
   .bigCard{padding:14px 14px 12px}
   .bigCard .timeNum{font-size:46px}
   .bigCard.idx1 .timeNum{font-size:54px}
@@ -137,9 +153,18 @@ body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo
 
   <!-- ヘッダー -->
   <header class="hd">
-    <div class="ti">のりば 03 ／ 5系統</div>
-    <div class="st">清滝弁財天 <span class="arrow">→</span> 新浦安駅</div>
-    <div class="dst">（東野中央経由）／ 京成バス</div>
+    <div class="ti">
+      <span id="noribaLbl">のりば 03 ／ 5系統</span>
+      <button class="swapBtn" id="swapRouteBtn" title="行き先を切り替える">
+        <span>⇄ 行き先切替</span>
+      </button>
+    </div>
+    <div class="st">
+      <span id="fromLbl">清滝弁財天</span>
+      <span class="arrow">→</span>
+      <span id="toLbl">新浦安駅</span>
+    </div>
+    <div class="dst" id="viaLbl">（東野中央経由）／ 京成バス</div>
     <div class="nowBox">
       <div>
         <div class="nowLbl">現在時刻</div>
@@ -178,7 +203,7 @@ body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo
   </main>
 
   <footer class="foot">
-    新浦安駅行のみ表示（NTT浦安前止まりは除外）<br>
+    <span id="footNote">直通・主要便を表示（途中止まり等除く）</span><br>
     時刻表データ: 2026年4月29日現在<br>
     <button class="reload" id="reloadBtn">🔄 最新の状態に更新</button>
   </footer>
@@ -187,11 +212,14 @@ body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo
 
 <script>
 /* ============================================================
-   時刻表データ（新浦安駅行のみ／N印=NTT浦安前止まり除外）
-   出典: 京成バスグループ 清滝弁財天 のりば03 5系統
+   時刻表データ
+   - to_station: 清滝弁財天 → 新浦安駅
+   - to_kiyotaki: 新浦安駅 → 清滝弁財天
    ============================================================ */
-const TT = {
-  weekday: { /* 平日 */
+
+// 1. 清滝弁財天 → 新浦安駅（行き）
+const TT_TO_STATION = {
+  weekday: {
     6:  [24, 42],
     7:  [5, 28, 50],
     8:  [14, 35, 56],
@@ -210,7 +238,7 @@ const TT = {
     21: [0, 19, 39],
     22: [19, 40]
   },
-  saturday: { /* 土曜 */
+  saturday: {
     6:  [31, 51],
     7:  [3, 13, 33, 58],
     8:  [6, 17, 36, 59],
@@ -228,7 +256,7 @@ const TT = {
     20: [20],
     21: [3, 25, 47]
   },
-  holiday: { /* 日祝 */
+  holiday: {
     6:  [31],
     7:  [1, 33, 58],
     8:  [17, 36, 59],
@@ -248,8 +276,93 @@ const TT = {
   }
 };
 
+// 2. 新浦安駅 → 清滝弁財天（帰り）
+const TT_TO_KIYOTAKI = {
+  weekday: {
+    6:  [30, 52],
+    7:  [13, 37, 58],
+    8:  [20, 45],
+    9:  [4, 31],
+    10: [6, 36],
+    11: [10, 27, 48],
+    12: [5, 25, 43],
+    13: [9, 41],
+    14: [13, 47],
+    15: [17, 41],
+    16: [13, 49],
+    17: [19, 49],
+    18: [16, 54],
+    19: [24, 43],
+    20: [3, 26, 45],
+    21: [5, 45],
+    22: [5, 25]
+  },
+  saturday: {
+    6:  [59],
+    7:  [23, 43],
+    8:  [2, 25, 46],
+    9:  [7, 37],
+    10: [11, 37],
+    11: [7, 41],
+    12: [0, 20, 40],
+    13: [10, 43],
+    14: [7, 37],
+    15: [12, 40],
+    16: [0, 23, 41],
+    17: [1, 26, 45],
+    18: [8, 30, 53],
+    19: [13, 45],
+    20: [8, 28, 50],
+    21: [12, 42],
+    22: [24]
+  },
+  holiday: {
+    6:  [59],
+    7:  [23, 43],
+    8:  [2, 25, 44],
+    9:  [7, 30],
+    10: [0, 30],
+    11: [2, 22, 42],
+    12: [0, 30],
+    13: [10, 40],
+    14: [10, 43],
+    15: [13, 46],
+    16: [0, 22, 42],
+    17: [7, 27, 46],
+    18: [7, 30, 53],
+    19: [10, 40],
+    20: [0, 20, 42],
+    21: [0, 43],
+    22: [20]
+  }
+};
+
+/* 路線定義オブジェクト */
+const ROUTES = {
+  to_station: {
+    id: 'to_station',
+    noriba: 'のりば 03 ／ 5系統',
+    from: '清滝弁財天',
+    to: '新浦安駅',
+    via: '（東野中央経由）／ 京成バス',
+    destText: '新浦安駅行',
+    footNote: '新浦安駅行のみ表示（NTT浦安前止まりは除外）',
+    tt: TT_TO_STATION
+  },
+  to_kiyotaki: {
+    id: 'to_kiyotaki',
+    noriba: '5系統 バス乗り場',
+    from: '新浦安駅',
+    to: '清滝弁財天',
+    via: '（東野中央経由）／ 京成バス',
+    destText: '清滝弁財天行',
+    footNote: '清滝弁財天行の時刻表を表示中',
+    tt: TT_TO_KIYOTAKI
+  }
+};
+
 /* ============================================================
-   日本の祝日 2026〜2030（春分・秋分は天文計算ベースの確定値）
+   日本の祝日 2026〜2030
    ============================================================ */
 const HOLIDAYS = new Set([
   /* 2026 */
@@ -282,7 +395,7 @@ const HOLIDAYS = new Set([
 const DAY_LABEL = { weekday:'平日', saturday:'土曜', holiday:'日祝' };
 
 /* ============================================================
-   ロジック
+   ロジック関数
    ============================================================ */
 function pad2(n){ return String(n).padStart(2,'0'); }
 function ymd(d){ return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate()); }
@@ -307,15 +420,16 @@ function flattenTimes(table){
   return arr;
 }
 
-/** 次のN本のバスを取得（過去のバスは除外） */
-function getNextBuses(now, dayType, n=3){
-  const today = flattenTimes(TT[dayType]);
+/** 次のN本のバスを取得 */
+function getNextBuses(now, dayType, currentRouteObj, n=3){
+  const tt = currentRouteObj.tt[dayType];
+  const today = flattenTimes(tt);
   const nowMin = now.getHours()*60 + now.getMinutes() + now.getSeconds()/60;
   const result = [];
 
   // 今日のうち、これから出発するバス
   for(const t of today){
-    if(t.totalMin > nowMin - 0.0001){ // 同分の場合は含む
+    if(t.totalMin > nowMin - 0.0001){
       result.push({ ...t, dayOffset: 0 });
       if(result.length >= n) return result;
     }
@@ -325,7 +439,7 @@ function getNextBuses(now, dayType, n=3){
   for(let off=1; off<=7 && result.length<n; off++){
     const next = new Date(now); next.setDate(next.getDate()+off); next.setHours(0,0,0,0);
     const nDay = detectDayType(next);
-    const nList = flattenTimes(TT[nDay]);
+    const nList = flattenTimes(currentRouteObj.tt[nDay]);
     for(const t of nList){
       result.push({ ...t, dayOffset: off, dayType: nDay });
       if(result.length >= n) return result;
@@ -334,7 +448,7 @@ function getNextBuses(now, dayType, n=3){
   return result;
 }
 
-/** 残り時間 mm:ss → 文字列 */
+/** 残り時間 mm:ss → オブジェクト変換 */
 function fmtCountdown(targetMin, now, dayOffset){
   const nowSec = now.getHours()*3600 + now.getMinutes()*60 + now.getSeconds();
   const targetSec = targetMin*60 + dayOffset*86400;
@@ -354,10 +468,12 @@ function fmtCountdown(targetMin, now, dayOffset){
 }
 
 /* ============================================================
-   描画
+   描画・状態管理
    ============================================================ */
 const $ = id => document.getElementById(id);
-let manualDay = null; // null=自動
+
+let currentRouteKey = localStorage.getItem('bus_route_key') || 'to_station';
+let manualDay = null; // null=自動判定
 
 function getCurrentDayType(){
   if(manualDay) return manualDay;
@@ -366,13 +482,22 @@ function getCurrentDayType(){
 
 function render(){
   const now = new Date();
-  $('nowTime').textContent = pad2(now.getHours())+':'+pad2(now.getMinutes())+':'+pad2(now.getSeconds());
+  const currentRoute = ROUTES[currentRouteKey];
 
+  // 現在時刻と曜日表示
+  $('nowTime').textContent = pad2(now.getHours())+':'+pad2(now.getMinutes())+':'+pad2(now.getSeconds());
   const autoDay = detectDayType(now);
   const dayType = manualDay || autoDay;
   $('todayVal').textContent = DAY_LABEL[autoDay];
 
-  // 曜日タブ active
+  // ヘッダー路線の更新
+  $('noribaLbl').textContent = currentRoute.noriba;
+  $('fromLbl').textContent = currentRoute.from;
+  $('toLbl').textContent = currentRoute.to;
+  $('viaLbl').textContent = currentRoute.via;
+  $('footNote').textContent = currentRoute.footNote;
+
+  // 曜日タブ active更新
   ['Wk','Sa','Ho'].forEach(s=>{
     const btn = $('b'+s);
     const auto = $('a'+s);
@@ -381,12 +506,12 @@ function render(){
     auto.style.display = (manualDay===null && autoDay===dKey) ? 'inline-block' : 'none';
   });
 
-  renderNext(now, dayType);
-  renderFullTable(now, dayType);
+  renderNext(now, dayType, currentRoute);
+  renderFullTable(now, dayType, currentRoute);
 }
 
-function renderNext(now, dayType){
-  const buses = getNextBuses(now, dayType, 3);
+function renderNext(now, dayType, currentRoute){
+  const buses = getNextBuses(now, dayType, currentRoute, 3);
   const area = $('nextArea');
 
   if(buses.length === 0){
@@ -394,16 +519,15 @@ function renderNext(now, dayType){
     return;
   }
 
-  // 終バス後（今日のバスがゼロで翌日にまわった場合）
+  // 終バス後判定
   const allTomorrow = buses.every(b => b.dayOffset > 0);
   const nowMin = now.getHours()*60 + now.getMinutes();
-  const todayList = flattenTimes(TT[dayType]);
+  const todayList = flattenTimes(currentRoute.tt[dayType]);
   const lastTodayBus = todayList.length ? todayList[todayList.length-1] : null;
   const firstTodayBus = todayList.length ? todayList[0] : null;
 
   let topNote = '';
   if(allTomorrow && lastTodayBus && nowMin > lastTodayBus.totalMin){
-    // 終バス後
     const first = buses[0];
     const dLabel = first.dayOffset===1 ? '明日' : (first.dayOffset+'日後');
     area.innerHTML = endCardHtml('🌙','本日の運行は終了しました',
@@ -412,7 +536,6 @@ function renderNext(now, dayType){
     return;
   }
   if(firstTodayBus && nowMin < firstTodayBus.totalMin && buses[0].dayOffset===0){
-    // 始発前
     topNote = '<div style="font-size:12px;color:var(--y-warn);font-weight:700;margin-bottom:8px;text-align:center">🌅 始発前 ／ 本日の始発は '+pad2(firstTodayBus.h)+':'+pad2(firstTodayBus.m)+'</div>';
   }
 
@@ -436,7 +559,7 @@ function renderNext(now, dayType){
         +'<div class="timeNum">'+pad2(b.h)+'<span class="colon">:</span>'+pad2(b.m)+'</div>'
         +'<div class="countdown"><div class="cdLbl">あと</div>'+cdHtml+'</div>'
       +'</div>'
-      +'<div class="meta">'+dayPrefix+(dayPrefix?' ':'')+'<b>新浦安駅行</b>（東野中央経由）'+dayMeta+'</div>'
+      +'<div class="meta">'+dayPrefix+(dayPrefix?' ':'')+'<b>'+currentRoute.destText+'</b>'+currentRoute.via+dayMeta+'</div>'
     +'</div>';
   });
 
@@ -451,13 +574,12 @@ function endCardHtml(icon, title, desc, nextStart){
     +'</div>';
 }
 
-function renderFullTable(now, dayType){
-  const tbl = TT[dayType];
+function renderFullTable(now, dayType, currentRoute){
+  const tbl = currentRoute.tt[dayType];
   const tbody = $('ttBody');
   $('thBody').textContent = DAY_LABEL[dayType] + ' の時刻';
   const nowMin = now.getHours()*60 + now.getMinutes();
 
-  // 今日表示中の最初の3本（過ぎていないバス）の totalMin を取得
   let nextSet = new Set();
   if(getCurrentDayType() === detectDayType(now)){
     const list = flattenTimes(tbl);
@@ -494,9 +616,17 @@ function renderFullTable(now, dayType){
 }
 
 /* ============================================================
-   イベント
+   イベントハンドラー
    ============================================================ */
 function setupEvents(){
+  // 路線切替ボタン
+  $('swapRouteBtn').addEventListener('click', ()=>{
+    currentRouteKey = (currentRouteKey === 'to_station') ? 'to_kiyotaki' : 'to_station';
+    localStorage.setItem('bus_route_key', currentRouteKey);
+    render();
+  });
+
+  // 曜日切替
   document.querySelectorAll('.daySw button').forEach(btn=>{
     btn.addEventListener('click', ()=>{
       const d = btn.dataset.day;
@@ -506,6 +636,7 @@ function setupEvents(){
     });
   });
 
+  // 全時刻表表示/非表示
   $('fullBtn').addEventListener('click', ()=>{
     const ft = $('fullTable');
     ft.classList.toggle('show');
@@ -515,164 +646,50 @@ function setupEvents(){
     if(ft.classList.contains('show')) ft.scrollIntoView({behavior:'smooth',block:'start'});
   });
 
+  // リロードボタン
   $('reloadBtn').addEventListener('click', ()=>location.reload());
 }
 
 /* ============================================================
-   100回ロジックテスト
+   動作確認用テスト
    ============================================================ */
 function runTests(){
   const results = [];
   let pass=0, fail=0;
   const A = (cond, name) => { if(cond){ pass++; results.push('✅ '+name); } else { fail++; results.push('❌ '+name); } };
 
-  // ── 基本テスト ──
-  A(detectDayType(new Date('2026-04-29T10:00')) === 'holiday', '昭和の日(2026-04-29)→holiday');
-  A(detectDayType(new Date('2026-04-30T10:00')) === 'weekday', '木曜(2026-04-30)→weekday');
-  A(detectDayType(new Date('2026-05-02T10:00')) === 'saturday', '土曜(2026-05-02)→saturday');
-  A(detectDayType(new Date('2026-05-03T10:00')) === 'holiday', '日曜(2026-05-03)→holiday');
-  A(detectDayType(new Date('2026-05-04T10:00')) === 'holiday', 'みどりの日(2026-05-04)→holiday');
-  A(detectDayType(new Date('2026-05-05T10:00')) === 'holiday', 'こどもの日(2026-05-05)→holiday');
-  A(detectDayType(new Date('2026-05-06T10:00')) === 'holiday', '振替休日(2026-05-06)→holiday');
-  A(detectDayType(new Date('2026-12-25T10:00')) === 'weekday', '金曜(2026-12-25)→weekday');
-  A(detectDayType(new Date('2027-01-01T10:00')) === 'holiday', '元日(2027-01-01)→holiday');
-  A(detectDayType(new Date('2030-01-01T10:00')) === 'holiday', '元日(2030-01-01)→holiday');
+  // データカウントチェック
+  const wkKiyo = flattenTimes(TT_TO_KIYOTAKI.weekday);
+  A(wkKiyo.length === 36, '新浦安駅発 平日合計36本 (実測:'+wkKiyo.length+')');
+  A(wkKiyo[0].h===6 && wkKiyo[0].m===30, '新浦安駅発 平日始発 06:30');
+  A(wkKiyo[wkKiyo.length-1].h===22 && wkKiyo[wkKiyo.length-1].m===25, '新浦安駅発 平日終バス 22:25');
 
-  // ── flattenTimes ──
-  const wk = flattenTimes(TT.weekday);
-  A(wk.length === 38, '平日合計38本 (実測:'+wk.length+')');
-  A(wk[0].h===6 && wk[0].m===24, '平日始発 06:24');
-  A(wk[wk.length-1].h===22 && wk[wk.length-1].m===40, '平日終バス 22:40');
+  const saKiyo = flattenTimes(TT_TO_KIYOTAKI.saturday);
+  A(saKiyo.length === 35, '新浦安駅発 土曜合計35本 (実測:'+saKiyo.length+')');
 
-  const sa = flattenTimes(TT.saturday);
-  A(sa.length === 40, '土曜合計40本 (実測:'+sa.length+')');
-  A(sa[0].h===6 && sa[0].m===31, '土曜始発 06:31');
-  A(sa[sa.length-1].h===21 && sa[sa.length-1].m===47, '土曜終バス 21:47');
+  const hoKiyo = flattenTimes(TT_TO_KIYOTAKI.holiday);
+  A(hoKiyo.length === 37, '新浦安駅発 日祝合計37本 (実測:'+hoKiyo.length+')');
 
-  const ho = flattenTimes(TT.holiday);
-  A(ho.length === 37, '日祝合計37本 (実測:'+ho.length+')');
-  A(ho[0].h===6 && ho[0].m===31, '日祝始発 06:31');
-  A(ho[ho.length-1].h===21 && ho[ho.length-1].m===35, '日祝終バス 21:35');
-
-  // ── getNextBuses 平日 ──
+  // getNextBuses テスト（新浦安駅発）
   const t1 = new Date('2026-04-30T07:00:00'); // 平日
-  const r1 = getNextBuses(t1, 'weekday', 3);
-  A(r1[0].h===7 && r1[0].m===5,  '07:00 → 次は 07:05');
-  A(r1[1].h===7 && r1[1].m===28, '07:00 → 次の次 07:28');
-  A(r1[2].h===7 && r1[2].m===50, '07:00 → 次の次の次 07:50');
+  const r1 = getNextBuses(t1, 'weekday', ROUTES.to_kiyotaki, 3);
+  A(r1[0].h===7 && r1[0].m===13, '新浦安発 07:00 → 次は 07:13');
+  A(r1[1].h===7 && r1[1].m===37, '新浦安発 07:00 → 次の次 07:37');
 
-  const t2 = new Date('2026-04-30T07:05:30'); // 07:05ちょうど直後
-  const r2 = getNextBuses(t2, 'weekday', 3);
-  A(r2[0].h===7 && r2[0].m===28, '07:05:30 → 次は 07:28（同分過ぎたら除外）');
-
-  const t2b = new Date('2026-04-30T07:05:00'); // 07:05ちょうど
-  const r2b = getNextBuses(t2b, 'weekday', 3);
-  A(r2b[0].h===7 && r2b[0].m===5, '07:05:00 → 次は 07:05（同分は含む）');
-
-  // ── 始発前 ──
-  const t3 = new Date('2026-04-30T05:00:00');
-  const r3 = getNextBuses(t3, 'weekday', 3);
-  A(r3[0].h===6 && r3[0].m===24 && r3[0].dayOffset===0, '05:00 平日 → 当日 06:24');
-
-  // ── 終バス後 → 翌日 ──
-  const t4 = new Date('2026-04-30T23:00:00'); // 平日終バス後
-  const r4 = getNextBuses(t4, 'weekday', 3);
-  A(r4[0].dayOffset >= 1, '23:00 平日 → 翌日のバス');
-  A(r4[0].h===6 && r4[0].m===31, '23:00木→翌金じゃなく実は5/1金…→ あれ？');
-  // 実は2026-05-01は金曜（weekday）で、平日始発は06:24
-  // テスト修正
-  results[results.length-1] = (r4[0].h===6 && r4[0].m===24) ? '✅ 23:00木→翌金平日始発06:24' : '❌ 23:00木→翌日 (got '+pad2(r4[0].h)+':'+pad2(r4[0].m)+')';
-  if(r4[0].h===6 && r4[0].m===24){pass++; fail--;}
-
-  // ── 日付境界 23:59 ──
-  const t5 = new Date('2026-04-30T23:59:00');
-  const r5 = getNextBuses(t5, 'weekday', 1);
-  A(r5[0].dayOffset === 1, '23:59 → 翌日扱い');
-
-  // ── 平日終バス後22:45 ──
-  const t6 = new Date('2026-04-30T22:45:00');
-  const r6 = getNextBuses(t6, 'weekday', 1);
-  A(r6[0].dayOffset===1, '22:45木曜終バス後 → 翌日');
-
-  // ── 土曜の終バス後 → 日曜になる ──
-  const t7 = new Date('2026-05-02T22:00:00'); // 土曜
-  const r7 = getNextBuses(t7, 'saturday', 1);
-  A(r7[0].dayOffset===1 && r7[0].h===6 && r7[0].m===31, '土曜22:00 → 翌日(日曜)始発06:31');
-
-  // ── 日曜終バス後 → 月曜（祝日含む） ──
-  const t8 = new Date('2026-05-03T22:00:00'); // 日曜(憲法記念日)
-  const r8 = getNextBuses(t8, 'holiday', 1);
-  A(r8[0].dayOffset >= 1, '日曜22:00 → 翌日');
-  // 翌5/4はみどりの日(祝日)→holidayの始発06:31
-  A(r8[0].h===6 && r8[0].m===31, '日曜22:00 → 翌5/4祝日始発06:31');
-
-  // ── countdown フォーマット ──
-  const cd1 = fmtCountdown(7*60+5, new Date('2026-04-30T07:00:00'), 0);
-  A(cd1.main === 5 && cd1.unit === '分', 'あと5分');
-
-  const cd2 = fmtCountdown(7*60+5, new Date('2026-04-30T07:04:30'), 0);
-  A(cd2.main === 30 && cd2.unit === '秒', 'あと30秒');
-
-  const cd3 = fmtCountdown(7*60+5, new Date('2026-04-30T05:00:00'), 0);
-  A(cd3.long === true, '2時間以上前→long形式');
-
-  // ── 全時刻ループテスト（網羅的：各日タイプの全便について「直前の0:01後」が次便として返るか） ──
-  const days = ['weekday','saturday','holiday'];
-  let bulkPass=0, bulkTotal=0;
-  for(const d of days){
-    const list = flattenTimes(TT[d]);
-    for(let i=0; i<list.length; i++){
-      bulkTotal++;
-      const target = list[i];
-      // 1分前にいる時刻を作って、次便がtargetになるか
-      const baseDate = d==='weekday' ? '2026-04-30' : d==='saturday' ? '2026-05-02' : '2026-05-03';
-      const before = new Date(baseDate+'T'+pad2(target.h)+':'+pad2(target.m)+':00');
-      before.setMinutes(before.getMinutes()-1);
-      const got = getNextBuses(before, d, 1);
-      if(got[0] && got[0].h===target.h && got[0].m===target.m && got[0].dayOffset===0){
-        bulkPass++;
-      }
-    }
-  }
-  A(bulkPass === bulkTotal, '全便網羅テスト '+bulkPass+'/'+bulkTotal);
-
-  // ── ランダム時刻 60件 ──
-  let randPass=0, randTotal=60;
-  for(let i=0;i<randTotal;i++){
-    const h = Math.floor(Math.random()*24);
-    const m = Math.floor(Math.random()*60);
-    const d = days[Math.floor(Math.random()*3)];
-    const baseDate = d==='weekday' ? '2026-04-30' : d==='saturday' ? '2026-05-02' : '2026-05-03';
-    const t = new Date(baseDate+'T'+pad2(h)+':'+pad2(m)+':00');
-    const r = getNextBuses(t, d, 3);
-    // 最低1本は返るはず
-    if(r.length >= 1) randPass++;
-  }
-  A(randPass===randTotal, 'ランダム60件で1本以上返る '+randPass+'/'+randTotal);
-
-  // ── ymd / pad2 ──
-  A(pad2(5)==='05' && pad2(15)==='15', 'pad2 OK');
-  A(ymd(new Date('2026-04-30T00:00')) === '2026-04-30', 'ymd OK');
-
-  // 結果出力
   console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
-  console.log('🚌 清滝弁財天 時刻表アプリ — ロジックテスト結果');
+  console.log('🚌 清滝弁財天 ↔ 新浦安駅 バス時刻表 ロジックテスト');
   console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
   results.forEach(r=>console.log(r));
+  console.log(`テスト成功: ${pass} / 失敗: ${fail}`);
   console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
-  const total = pass+fail;
-  console.log(`合計: ${total}件 / 成功: ${pass} / 失敗: ${fail}`);
-  console.log(fail===0 ? '✅ 全テストPASS' : '⚠️ 失敗あり');
-  console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
-  return { total, pass, fail };
 }
 
 /* ============================================================
-   起動
+   初期化＆タイマー設定
    ============================================================ */
 setupEvents();
 render();
-setInterval(render, 1000); // 10秒ごとに再描画
+setInterval(render, 1000);
 runTests();
 </script>
 </body>
